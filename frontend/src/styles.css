@@ -1,0 +1,210 @@
+/* =========================================================================
+   ELD Trip Planner — "Dispatch console" theme
+   Palette : deep navy panels, safety-amber accent, paper-toned log sheets
+   Type    : Archivo (display), Inter (body), JetBrains Mono (data readouts)
+   ========================================================================= */
+:root {
+  --ink: #081521;
+  --panel: #0F2333;
+  --panel-2: #16314699;
+  --line: rgba(146, 178, 205, 0.14);
+  --line-strong: rgba(146, 178, 205, 0.28);
+  --text: #E9F0F6;
+  --muted: #8AA1B5;
+  --amber: #F6A609;
+  --amber-soft: rgba(246, 166, 9, 0.14);
+  --green: #36BB84;
+  --red: #E8615B;
+  --blue: #4FA8E0;
+  --paper: #F3EEE1;
+  --paper-grid: #C9BFA7;
+  --paper-ink: #16334F;
+  --radius: 14px;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display: "Archivo", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(246, 166, 9, 0.08), transparent 60%),
+    radial-gradient(700px 600px at 0% 0%, rgba(79, 168, 224, 0.08), transparent 55%),
+    var(--ink);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.app { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* ---- masthead -------------------------------------------------------- */
+.masthead {
+  display: flex; align-items: center; gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px; margin-bottom: 26px;
+}
+.badge {
+  width: 46px; height: 46px; flex: none; border-radius: 11px;
+  background: var(--amber); color: var(--ink);
+  display: grid; place-items: center;
+  font-family: var(--display); font-weight: 800; font-size: 22px;
+  box-shadow: 0 8px 22px rgba(246, 166, 9, 0.25);
+}
+.masthead h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.02em;
+  font-size: 24px; margin: 0; line-height: 1.05;
+}
+.masthead .eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--amber); margin: 0 0 3px;
+}
+.masthead p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+
+/* ---- layout ---------------------------------------------------------- */
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--ink));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.panel.sticky { position: sticky; top: 20px; }
+@media (max-width: 860px) { .panel.sticky { position: static; } }
+
+.panel h2 {
+  font-family: var(--display); font-weight: 700; font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 16px; display: flex; align-items: center; gap: 9px;
+}
+.panel h2::before {
+  content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--amber);
+}
+
+/* ---- form ------------------------------------------------------------ */
+.field { margin-bottom: 15px; }
+.field label {
+  display: block; font-size: 12px; font-weight: 600; color: var(--muted);
+  margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.field .hint { font-family: var(--mono); font-size: 10px; color: var(--amber); }
+.field input {
+  width: 100%; padding: 11px 12px; border-radius: 10px;
+  background: rgba(8, 21, 33, 0.7); color: var(--text);
+  border: 1px solid var(--line-strong); font-family: var(--body); font-size: 14px;
+}
+.field input:focus { outline: 2px solid var(--amber); outline-offset: 1px; border-color: transparent; }
+
+.btn {
+  width: 100%; padding: 13px; border: none; border-radius: 11px; cursor: pointer;
+  background: var(--amber); color: var(--ink);
+  font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: 0.03em;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.06); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+
+.assumptions {
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 11.5px; color: var(--muted);
+}
+.assumptions li { margin: 4px 0; }
+.assumptions code { font-family: var(--mono); color: var(--blue); }
+
+.error {
+  background: rgba(232, 97, 91, 0.12); border: 1px solid rgba(232, 97, 91, 0.4);
+  color: #ffd9d6; border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-top: 14px;
+}
+
+/* ---- empty + loading ------------------------------------------------- */
+.placeholder {
+  border: 1px dashed var(--line-strong); border-radius: var(--radius);
+  padding: 60px 24px; text-align: center; color: var(--muted);
+}
+.placeholder .big { font-family: var(--display); font-size: 18px; color: var(--text); margin-bottom: 6px; }
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-block;
+  border: 2px solid rgba(8,21,33,0.35); border-top-color: var(--ink);
+  animation: spin 0.7s linear infinite; vertical-align: -3px; margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- summary stat strip --------------------------------------------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (max-width: 620px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+}
+.stat .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.stat .v { font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1; }
+.stat .v small { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.chip {
+  font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 999px;
+  background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(246,166,9,0.3);
+}
+.chip.ok { background: rgba(54,187,132,0.12); color: var(--green); border-color: rgba(54,187,132,0.3); }
+
+/* ---- map ------------------------------------------------------------- */
+.section-title {
+  font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin: 26px 0 12px;
+}
+.map-wrap {
+  height: 380px; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+.leaflet-container { background: #0c2031; font-family: var(--body); }
+.pin {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50% 50% 50% 2px;
+  transform: rotate(45deg); border: 2px solid rgba(8,21,33,0.5);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4); font-size: 12px;
+}
+.pin span { transform: rotate(-45deg); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: 0px; }
+
+/* ---- log sheets ------------------------------------------------------ */
+.logsheet {
+  background: var(--paper); color: var(--paper-ink); border-radius: 12px;
+  padding: 16px 18px 14px; margin-bottom: 18px; border: 1px solid #d8cfb8;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+.logsheet .ls-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  border-bottom: 2px solid var(--paper-ink); padding-bottom: 8px;
+}
+.logsheet .ls-titleblock { display: flex; align-items: baseline; gap: 8px; }
+.logsheet .ls-title { font-family: var(--display); font-weight: 800; font-size: 17px; }
+.logsheet .ls-paren { font-size: 11px; opacity: 0.7; }
+.logsheet .ls-datebox { font-family: var(--mono); font-weight: 700; font-size: 15px; text-align: center; }
+.logsheet .ls-datebox span { padding: 0 3px; }
+.logsheet .ls-fine { font-size: 9px; line-height: 1.4; text-align: right; opacity: 0.7; }
+.logsheet .ls-mini {
+  font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-top: 2px;
+}
+.logsheet .ls-fields {
+  display: flex; gap: 16px; margin: 9px 0 4px; flex-wrap: wrap;
+}
+.logsheet .ls-field { border-bottom: 1px solid var(--paper-ink); padding-bottom: 2px; min-width: 120px; }
+.logsheet .ls-field.grow { flex: 1; min-width: 150px; }
+.logsheet .ls-field .ls-val { font-family: var(--mono); font-size: 12.5px; font-weight: 600; min-height: 16px; }
+.logsheet .ls-field .ls-val.muted { opacity: 0.75; }
+.logsheet svg { display: block; width: 100%; height: auto; margin-top: 4px; }
+.logsheet .remarks {
+  margin-top: 6px; font-size: 11px; border-top: 1px solid var(--paper-grid); padding-top: 6px;
+}
+.logsheet .remarks b { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase; opacity: 0.65; margin-right: 8px; }
+footer.note { color: var(--muted); font-size: 12px; margin-top: 30px; text-align: center; }
+footer.note a { color: var(--blue); }
