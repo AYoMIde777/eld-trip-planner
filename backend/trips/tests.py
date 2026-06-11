@@ -6,7 +6,7 @@ or standalone:                    python -m pytest trips/tests.py
 
 from datetime import datetime
 
-from django.test import SimpleTestCase
+from unittest import TestCase
 
 from .hos_engine import Config, Duty, TripPlanner, split_into_days
 
@@ -24,7 +24,7 @@ def _max_continuous_drive_between_resets(segs, cfg):
     return max(worst, run)
 
 
-class EngineComplianceTests(SimpleTestCase):
+class EngineComplianceTests(TestCase):
     def setUp(self):
         self.cfg = Config()
 
